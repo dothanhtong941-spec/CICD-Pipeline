@@ -42,9 +42,10 @@ jobs:
         run: |
           docker run --rm -v ${{ github.workspace }}:/src returntocorp/semgrep semgrep scan \
             --config "p/javascript" \
-            --config "p/owasp-top-ten" \  
+            --config "p/owasp-top-ten" \
             --exclude ".github" \
-            --error
+            --error \
+            /src
 
       - name: 3. Luu tru ket qua bao cao Semgrep
         if: always()
