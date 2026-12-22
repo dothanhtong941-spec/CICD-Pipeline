@@ -54,9 +54,8 @@ jobs:
         with:
           name: semgrep-security-report
           path: semgrep-results.sarif
-          # ====================================================================
+  # ====================================================================
   # CỔNG 3: SOFTWARE COMPOSITION ANALYSIS - SCA (TRIVY FS)
-  # Mục tiêu: Quét các thư viện dependencies trong package.json
   # ====================================================================
   sca-scan:
     name:  Cổng 3 - SCA Dependency Scan (Trivy)
@@ -94,7 +93,6 @@ jobs:
           path: trivy-sca-results.sarif
   # ====================================================================
   # CỔNG 4 Docker Image
-  # Mục tiêu: Đóng gói Docker Image -> Quét bảo mật -> Phát hành tự động
   # ====================================================================
   container-cd:
     name: Cổng 4 - Docker Image
