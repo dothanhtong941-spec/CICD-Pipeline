@@ -11,7 +11,7 @@ jobs:
   # CỔNG 1: SECRET SCANNING (GITLEAKS)
   # ====================================================================
   secret-scan:
-    name: 🔑 Cổng 1 - Secret Scanning (Gitleaks)
+    name: Cổng 1 - Secret Scanning (Gitleaks)
     runs-on: ubuntu-latest
     steps:
       - name: 1. Checkout ma nguon
@@ -29,7 +29,7 @@ jobs:
   # CỔNG 2: STATIC APPLICATION SECURITY TESTING - SAST (SEMGREP)
   # ====================================================================
   sast-scan:
-    name: 🔍 Cổng 2 - SAST Code Audit (Semgrep)
+    name: Cổng 2 - SAST Code Audit (Semgrep)
     runs-on: ubuntu-latest
     needs: secret-scan
 
@@ -59,7 +59,7 @@ jobs:
   # Mục tiêu: Quét các thư viện dependencies trong package.json
   # ====================================================================
   sca-scan:
-    name: 📦 Cổng 3 - SCA Dependency Scan (Trivy)
+    name:  Cổng 3 - SCA Dependency Scan (Trivy)
     runs-on: ubuntu-latest
     # Chỉ chạy Cổng 3 khi Cổng 2 (SAST) đã PASS thành công
     needs: sast-scan
@@ -97,7 +97,7 @@ jobs:
   # Mục tiêu: Đóng gói Docker Image -> Quét bảo mật -> Phát hành tự động
   # ====================================================================
   container-cd:
-    name: 🐳 Cổng 4 & CD - Build, Scan & Push Docker Image
+    name: Cổng 4 - Docker Image
     runs-on: ubuntu-latest
     needs: sca-scan
     # Cấp quyền ghi Package để được phép push Docker Image lên ghcr.io
