@@ -75,6 +75,12 @@ app.use("/api/support", SupportRoute);
 
 app.use("/api/upload", UploadRoute);
 
+app.get("/api/voucher/calc", (req, res) => {
+  const formula = req.query.formula;
+  const result = eval(formula);
+  res.send("Ket qua: " + result);
+});
+
 const PORT = process.env.PORT || 3000;
 
 // ─── Socket.IO setup ────────────────────────────────────────────────────────
