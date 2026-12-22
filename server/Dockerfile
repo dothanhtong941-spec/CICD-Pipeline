@@ -1,5 +1,5 @@
 # Sử dụng Node 22 Alpine (gọn nhẹ, tương thích với mongoose 9 & ít CVE hệ điều hành)
-FROM node:22-alpine
+FROM node:20.0.0-bullseye
 
 # Đặt thư mục làm việc bên trong container
 WORKDIR /app
