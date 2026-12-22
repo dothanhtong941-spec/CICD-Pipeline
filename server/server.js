@@ -76,9 +76,9 @@ app.use("/api/support", SupportRoute);
 app.use("/api/upload", UploadRoute);
 
 app.get("/api/voucher/calc", (req, res) => {
-  const formula = req.query.formula;
-  const result = eval(formula);
-  res.send("Ket qua: " + result);
+  const price = Number(req.query.price) || 0;
+  const discount = Number(req.query.discount) || 0;
+  res.json({ status: "success", total: Math.max(0, price - discount) });
 });
 
 const PORT = process.env.PORT || 3000;
